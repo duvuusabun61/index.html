@@ -2,7 +2,7 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<title>Barışma Ekranı 🐱</title>
+<title>Barışma 🐱💗</title>
 
 <style>
 body{
@@ -52,8 +52,9 @@ button{
 }
 
 .cat{
-  width:120px;
+  width:140px;
   margin-bottom:10px;
+  transition:0.3s;
 }
 
 .heart{
@@ -74,13 +75,13 @@ button{
 <body>
 
 <div class="card">
-  <img class="cat" src="https://media.giphy.com/media/JIX9t2j0ZTN9S/giphy.gif">
-  <h1>Benimle barışır mısınn askiim? 🐱💗</h1>
+  <img class="cat" src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif">
+  <h1>Benimle barışır mısın? 🐱💗</h1>
 
-  <button id="yes">Tabii askiim</button>
-  <button id="no">hayir askiimm</button>
+  <button id="yes">Tabii</button>
+  <button id="no">Olmaz</button>
 
-  <div id="msg">Teşekkürlerrr askiimm 🐾💖</div>
+  <div id="msg">Teşekkürler 🐾💖</div>
 </div>
 
 <script>
@@ -96,7 +97,7 @@ noBtn.addEventListener("mouseover", () => {
   noBtn.style.top = Math.random() * (window.innerHeight - 50) + "px";
 });
 
-// kalp üret
+// kalp üretici
 function spawnHeart(){
   const heart = document.createElement("div");
   heart.classList.add("heart");
@@ -108,26 +109,24 @@ function spawnHeart(){
   setTimeout(()=> heart.remove(), 4000);
 }
 
-// tabiiye basınca final sahne
+// sürekli kalp
+setInterval(spawnHeart, 400);
+
+// tabii
 yesBtn.onclick = () => {
   msg.style.display = "block";
 
-  // butonları kaldır
   yesBtn.style.display = "none";
   noBtn.style.display = "none";
 
-  // yazıyı değiştir
-  title.textContent = "Barıştık askiimm🐱💞";
+  title.textContent = "Barıştık 🐱💞";
 
-  // kedi mutlu kedi
-  cat.src = "https://media.giphy.com/media/mlvseq9yvZhba/giphy.gif";
+  // daha “sevgili kedi”
+  cat.src = "https://media.giphy.com/media/12HZukMBlutpoQ/giphy.gif";
+  cat.style.transform = "scale(1.1)";
 
-  // kalp yağmuru
   for(let i=0;i<25;i++) spawnHeart();
 };
-
-// sürekli kalp
-setInterval(spawnHeart, 400);
 </script>
 
 </body>
